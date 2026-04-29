@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bowel Movement Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#5e5e5e",
+                        "surface-variant": "#e2e2e2",
+                        "outline-variant": "#c6c6c6",
+                        "on-primary-fixed": "#ffffff",
+                        "on-tertiary-fixed-variant": "#e3e2e2",
+                        "surface-container": "#eeeeee",
+                        "secondary-container": "#d6d4d3",
+                        "surface-container-highest": "#e2e2e2",
+                        "inverse-surface": "#2f3131",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#474747",
+                        "surface-container-low": "#f3f3f4",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e8e8e8",
+                        "secondary-fixed": "#c8c6c6",
+                        "on-primary": "#e2e2e2",
+                        "inverse-primary": "#c6c6c6",
+                        "surface": "#f9f9f9",
+                        "on-tertiary": "#e3e2e2",
+                        "secondary": "#5f5e5e",
+                        "on-surface": "#1a1c1c",
+                        "on-secondary-fixed-variant": "#3b3b3b",
+                        "primary-fixed": "#5e5e5e",
+                        "on-primary-container": "#ffffff",
+                        "on-tertiary-container": "#ffffff",
+                        "on-background": "#1a1c1c",
+                        "primary-fixed-dim": "#474747",
+                        "secondary-fixed-dim": "#acabab",
+                        "outline": "#777777",
+                        "on-secondary": "#ffffff",
+                        "background": "#f9f9f9",
+                        "on-error-container": "#410002",
+                        "tertiary-fixed-dim": "#464747",
+                        "on-secondary-container": "#1b1c1c",
+                        "surface-bright": "#f9f9f9",
+                        "on-primary-fixed-variant": "#e2e2e2",
+                        "tertiary": "#3b3b3c",
+                        "on-tertiary-fixed": "#ffffff",
+                        "surface-dim": "#dadada",
+                        "tertiary-container": "#747474",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f0f1f1",
+                        "primary": "#000000",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#3b3b3b",
+                        "tertiary-fixed": "#5e5e5e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["'Noto Sans SC'", "sans-serif"],
+                        "body": ["'Noto Sans SC'", "sans-serif"],
+                        "label": ["'Noto Sans SC'", "sans-serif"],
+                        "numbers": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 border-b-0 border-b border-[#c6c6c6] dark:border-[#474747] flex justify-between items-center w-full px-6 h-16 bg-[#f9f9f9] dark:bg-[#1a1c1c] transition-opacity duration-150 active:opacity-70 z-50 fixed">
+<div class="flex items-center">
+<span aria-label="Tracker Logo" class="text-2xl mr-3 select-none leading-none flex items-center justify-center">💩</span>
+<span class="font-['Noto_Sans_SC'] font-black tracking-tighter uppercase text-xl text-[#000000] dark:text-[#f9f9f9]">TRACKER</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-start pt-32 pb-32 px-6">
+<!-- Current Time Anchor -->
+<div class="w-full max-w-md text-center mb-16">
+<h1 class="text-on-surface text-[3.5rem] font-black tracking-[-0.02em] leading-none mb-2 font-numbers">14:28</h1>
+<p class="text-on-surface-variant text-sm tracking-[0.05em] uppercase font-bold">MONDAY, OCT 23</p>
+</div>
+<!-- The Central Action -->
+<div class="flex flex-col items-center justify-center mb-16">
+<div class="leading-none select-none opacity-90 transition-transform active:scale-95 duration-150 text-[12rem] mb-16">
+                💩
+            </div>
+<button class="bg-primary text-white font-black uppercase tracking-[0.15em] px-14 py-6 text-xl border-[3px] border-primary transition-all duration-200 hover:bg-white hover:text-primary active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-full">
+                LOG NOW
+            </button>
+</div>
+<!-- Today's Logs (List without dividers) -->
+<div class="w-full max-w-md border-t border-outline-variant pt-8">
+<h2 class="text-on-surface-variant text-xs tracking-[0.05em] uppercase font-bold mb-6">TODAY'S LOGS</h2>
+<ul class="flex flex-col gap-6">
+<li class="flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline" data-icon="schedule" style="font-variation-settings: 'wght' 300;">schedule</span>
+<span class="text-on-surface font-bold text-lg font-numbers">14:15</span>
+</div>
+<span class="text-outline text-sm">Today</span>
+</li>
+<li class="flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline" data-icon="schedule" style="font-variation-settings: 'wght' 300;">schedule</span>
+<span class="text-on-surface font-bold text-lg font-numbers">08:30</span>
+</div>
+<span class="text-outline text-sm">Today</span>
+</li>
+</ul>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 z-50 flex justify-around items-center px-8 bg-[#f9f9f9] dark:bg-[#1a1c1c] border-t border-[#c6c6c6] dark:border-[#474747]">
+<a class="flex flex-col items-center justify-center text-[#000000] dark:text-[#f9f9f9] border-t-2 border-[#000000] dark:border-[#f9f9f9] h-full w-full transition-all duration-200 hover:text-[#000000] dark:hover:text-[#f9f9f9]" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-['Noto_Sans_SC'] text-[10px] font-bold tracking-[0.05em] uppercase">HOME</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#777777] h-full w-full transition-all duration-200 hover:text-[#000000] dark:hover:text-[#f9f9f9]" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="calendar_today">calendar_today</span>
+<span class="font-['Noto_Sans_SC'] text-[10px] font-bold tracking-[0.05em] uppercase">CALENDAR</span>
+</a>
+</nav>
+</body></html>
